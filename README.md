@@ -1,16 +1,125 @@
-# React + Vite
+# 🚀 GitHub Developer Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React-based GitHub Developer Dashboard that allows users to search and analyze GitHub profiles with real-time data using the GitHub REST API.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Vercel:** https://github-developer-dashboard-gules.vercel.app/
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+* 🔍 Search GitHub users by username
+* 👤 View developer profile information
+* 📂 Display public repositories
+* 📊 Developer statistics (Repositories, Stars, Forks)
+* 💻 Most Used Programming Languages
+* 📋 Copy GitHub Profile Link
+* 🕒 Recent Search History
+* ⚡ Real-time data using GitHub REST API
+* 📱 Fully Responsive Design
+* 🚨 Loading & Error Handling
+* 🔔 Toast Notifications
+* 🎨 Modern UI with Tailwind CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+
+* React.js
+* Vite
+* Tailwind CSS
+* JavaScript (ES6+)
+* GitHub REST API
+* React Icons
+* React Hot Toast
+
+---
+
+## 📸 Screenshots
+
+### Home Page
+
+> Add a screenshot here
+
+### Search Result
+
+> Add a screenshot here
+
+---
+
+## 📁 Folder Structure
+
+```text
+src/
+│
+├── components/
+├── services/
+├── assets/
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rahulraveendran371/github-developer-dashboard.git
+```
+
+Go to the project folder:
+
+```bash
+cd github-developer-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## 📚 API Used
+
+GitHub REST API
+
+https://api.github.com/users/{username}
+
+---
+
+## 📈 Future Improvements
+
+* Repository filtering
+* Repository sorting
+* Pinned repositories
+* Dark mode
+* Skeleton loading
+* Advanced GitHub analytics
+
+---
+
+## 👨‍💻 Author
+
+**Rahul Raveendran**
+
+* GitHub: https://github.com/rahulraveendran371
+* LinkedIn: *(Add your LinkedIn profile here)*
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
