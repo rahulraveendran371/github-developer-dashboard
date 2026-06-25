@@ -37,15 +37,6 @@ A modern React-based GitHub Developer Dashboard that allows users to search and 
 
 ---
 
-## 📸 Screenshots
-
-### Home Page
-
-> Add a screenshot here
-
-### Search Result
-
-> Add a screenshot here
 
 ---
 
@@ -116,7 +107,7 @@ https://api.github.com/users/{username}
 **Rahul Raveendran**
 
 * GitHub: https://github.com/rahulraveendran371
-* LinkedIn: *(Add your LinkedIn profile here)*
+
 
 ---
 
