@@ -9,7 +9,7 @@ export const fetchGitHubUser = async (username) => {
 
 export const fetchUserRepos = async (username) => {
   const response = await axios.get(
-    `${BASE_URL}/${username}/repos?sort=updated&per_page=10`
+    `${BASE_URL}/${username}/repos?per_page=100&sort=updated`
   );
 
   return response.data;

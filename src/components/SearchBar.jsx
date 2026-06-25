@@ -4,33 +4,35 @@ import { FiSearch } from "react-icons/fi";
 function SearchBar({ onSearch }) {
   const [username, setUsername] = useState("");
 
-  const handleClick = () => {
+  const handleSearch = () => {
+    if (!username.trim()) return;
     onSearch(username);
   };
 
   return (
-    <div className="flex justify-center mt-12">
-      <div className="flex bg-white rounded-xl shadow-lg p-2 w-[700px]">
-      <input
-  type="text"
-  placeholder="Enter GitHub username..."
-  value={username}
-  onChange={(e) => setUsername(e.target.value)}
-  onKeyDown={(e) => {
-    if (e.key === "Enter") {
-      onSearch(username);
-    }
-  }}
-  className="flex-1 px-4 py-3 outline-none text-lg"
-/>
+    <div className="flex justify-center px-4">
+      <div className="w-full max-w-3xl bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white p-3 flex gap-3">
+
+        <input
+          type="text"
+          placeholder="Search GitHub username..."
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleSearch();
+            }
+          }}
+          className="flex-1 bg-transparent outline-none text-lg px-4"
+        />
 
         <button
-          onClick={handleClick}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-lg flex items-center gap-2"
+          onClick={handleSearch}
+          className="bg-blue-600 hover:bg-blue-700 transition px-7 py-3 rounded-xl text-white font-semibold"
         >
-          <FiSearch />
-          Search
+          <FiSearch size={20} />
         </button>
+
       </div>
     </div>
   );

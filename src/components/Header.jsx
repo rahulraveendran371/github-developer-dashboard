@@ -1,12 +1,18 @@
+import { FaGithub } from "react-icons/fa";
+
 function Header() {
   return (
-    <header className="text-center pt-12">
-      <h1 className="text-5xl font-bold text-slate-800">
-        GitHub Profile Analyzer
-      </h1>
+    <header className="text-center py-12 px-4">
+      <div className="flex justify-center items-center gap-3">
+        <FaGithub className="text-5xl text-slate-900" />
 
-      <p className="text-slate-500 mt-3 text-lg">
-        Search and analyze any GitHub profile
+        <h1 className="text-5xl font-extrabold bg-gradient-to-r from-slate-900 via-blue-700 to-cyan-500 bg-clip-text text-transparent">
+          GitHub Developer Dashboard
+        </h1>
+      </div>
+
+      <p className="mt-5 text-lg text-slate-600">
+        Analyze GitHub profiles, repositories and developer statistics in real time.
       </p>
     </header>
   );
