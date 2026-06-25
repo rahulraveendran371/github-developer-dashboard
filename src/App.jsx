@@ -14,6 +14,10 @@ import {
 } from "./services/githubService";
 import DeveloperStats from "./components/DeveloperStats";
 import LanguageStats from "./components/LanguageStats";
+import SearchHistory from "./components/SearchHistory";
+import Hero from "./components/Hero";
+
+
 
 
 function App() {
@@ -27,6 +31,15 @@ function App() {
   totalRepos: 0,
 });
 const [languages, setLanguages] = useState({});
+const [darkMode, setDarkMode] = useState(() => {
+  return localStorage.getItem("theme") === "dark";
+});
+const [searchHistory, setSearchHistory] = useState(() => {
+  return JSON.parse(localStorage.getItem("searchHistory")) || [];
+});
+
+
+
 
  const handleSearch = async (username) => {
   if (!username.trim()) return;
@@ -67,6 +80,21 @@ repositories.forEach((repo) => {
 });
 
 setLanguages(languageStats);
+const updatedHistory = [
+  username,
+  ...searchHistory.filter(
+    (item) => item.toLowerCase() !== username.toLowerCase()
+  ),
+].slice(0, 5);
+
+setSearchHistory(updatedHistory);
+
+
+
+localStorage.setItem(
+  "searchHistory",
+  JSON.stringify(updatedHistory)
+);
 toast.success("Profile loaded successfully");
 
   } catch {
@@ -85,11 +113,39 @@ setLanguages({});
   }
 };
 
+
+const clearSearchHistory = () => {
+  setSearchHistory([]);
+  localStorage.removeItem("searchHistory");
+};
+
+
+const removeSearchItem = (username) => {
+  const updatedHistory = searchHistory.filter(
+    (item) => item !== username
+  );
+
+  setSearchHistory(updatedHistory);
+
+  localStorage.setItem(
+    "searchHistory",
+    JSON.stringify(updatedHistory)
+  );
+};
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-cyan-100 pb-20">
-      <Header />
+      <Header/>
 
       <SearchBar onSearch={handleSearch} />
+      <SearchHistory
+  history={searchHistory}
+  onSearch={handleSearch}
+  onRemove={removeSearchItem}
+/>
+{!userData && !loading && (
+  <Hero onSearch={handleSearch} />
+)}
 
     {loading && <Loading />}
      {error && <Error message={error} />}
@@ -103,6 +159,7 @@ setLanguages({});
       {userData && ( <LanguageStats languages={languages} />
         
 )}
+
       {repos.length > 0 && <RepoList repos={repos} />}
     </div>
   );

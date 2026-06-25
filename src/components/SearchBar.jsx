@@ -11,7 +11,7 @@ function SearchBar({ onSearch }) {
 
   return (
     <div className="flex justify-center px-4">
-      <div className="w-full max-w-3xl bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white p-3 flex gap-3">
+      <div className="w-full max-w-4xl bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white p-3 flex gap-3">
 
         <input
           type="text"
@@ -23,12 +23,12 @@ function SearchBar({ onSearch }) {
               handleSearch();
             }
           }}
-          className="flex-1 bg-transparent outline-none text-lg px-4"
+          className="flex-1 bg-transparent outline-none text-base md:text-lg px-4"
         />
 
         <button
           onClick={handleSearch}
-          className="bg-blue-600 hover:bg-blue-700 transition px-7 py-3 rounded-xl text-white font-semibold"
+          className="bg-blue-600 hover:bg-blue-700 transition px-5 md:px-7 py-3 rounded-xl text-white font-semibold"
         >
           <FiSearch size={20} />
         </button>

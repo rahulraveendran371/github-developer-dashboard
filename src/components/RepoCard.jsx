@@ -10,7 +10,7 @@ function RepoCard({ repo }) {
 
       <div className="flex justify-between items-start">
 
-        <h3 className="text-xl font-bold text-slate-800">
+        <h3 className="text-lg md:text-xl font-bold text-slate-800">
           {repo.name}
         </h3>
 
@@ -20,7 +20,7 @@ function RepoCard({ repo }) {
 
       </div>
 
-      <p className="text-slate-600 mt-4 h-12">
+      <p className="text-slate-600 mt-4 min-h-[60px]">
         {repo.description || "No description available"}
       </p>
 
